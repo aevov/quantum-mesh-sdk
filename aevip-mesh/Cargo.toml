@@ -1,0 +1,20 @@
+[package]
+name = "aevip-mesh"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.35", features = ["full"] }
+anyhow = "1.0"
+uuid = { version = "1.6", features = ["v4"] }
+log = "0.4"
+rand = "0.8"
+data-encoding = "2.5"
+aevip = { path = "../aevip" }
+tauri = { version = "2", optional = true }
+
+[features]
+default = []
+tauri_integration = ["tauri"]

@@ -1,0 +1,13 @@
+[package]
+name = "qreserve"
+version = "0.1.0"
+edition = "2021"
+authors = ["Aevov AI Technologies (aevov.ai)"]
+description = "QReserve - Domain reservation and escrow logic under the Afolabi Unified Framework (AUF)"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+tokio = { version = "1.0", features = ["full"] }
+anyhow = "1.0"
+qns-client = { path = "../qns-client" }
