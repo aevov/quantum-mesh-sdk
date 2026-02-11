@@ -31,10 +31,12 @@ pub struct QnsClient {
     client: Client,
     cache: Arc<RwLock<HashMap<String, (QnsResolution, Instant)>>>,
     cache_ttl: Duration,
+    /// Official Partner ID for commission tracking
+    partner_id: Option<String>,
 }
 
 impl QnsClient {
-    pub fn new(orbitals: Vec<String>) -> Self {
+    pub fn new(orbitals: Vec<String>, partner_id: Option<String>) -> Self {
         Self {
             orbitals,
             client: Client::builder()
@@ -43,15 +45,20 @@ impl QnsClient {
                 .unwrap_or_default(),
             cache: Arc::new(RwLock::new(HashMap::new())),
             cache_ttl: Duration::from_secs(300), // 5 minutes
+            partner_id,
         }
     }
 
     pub fn default_orbitals() -> Self {
-        Self::new(vec![
-            "https://primary.quantum_mesh.q".to_string(),
-            "https://secondary.quantum_mesh.q".to_string(),
-            "https://relay1.quantum_mesh.q".to_string(),
-        ])
+        // Points to the Foundation's Primary Obfuscated Authority
+        // Third-party clients must use this to facilitate official transactions
+        Self::new(
+            vec![
+                "https://primary.quantum_mesh.q".to_string(),
+                "https://my.quantumcloud.one".to_string(),
+            ],
+            None,
+        )
     }
 
     /// Resolve a .q domain
