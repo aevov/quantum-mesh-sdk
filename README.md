@@ -6,7 +6,7 @@ The Quantum Mesh SDK is the "Nervous System" of the AUF ecosystem, enabling deve
 
 ## 🚀 Phase 2: Community Orbitals
 This SDK facilitates Phase 2 of the cr8OS Foundation roadmap, empowering third-party developers to:
-- **Natively integrate QNS**: Resolve names to content addresses via the primary mesh authority.
+- **Natively integrate QNS**: Resolve names to content addresses via the primary mesh authority - More about QNS here: https://github.com/aevov/qns
 - **Facilitate Rewards**: Earn commissions by distributing `.q` domain registrations through your own application or browser.
 
 ## 🏛️ Ecosystem Interplay
